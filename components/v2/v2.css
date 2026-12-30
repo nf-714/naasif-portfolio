@@ -1,4 +1,7 @@
 /* /v2 only. One grotesque, near-black ground, hairline frame, square corners. */
+/* Shared styles are imported here, not in v2.astro, so the build always places them before the rules below. */
+@import "../../src/styles/global.css";
+
 :root {
 	--bg: #0a0a0a;
 	--panel: #111;
