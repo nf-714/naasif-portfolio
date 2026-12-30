@@ -1,0 +1,46 @@
+---
+const year = new Date().getFullYear();
+const links = [
+	["Introduction", "#top"], ["Hire me", "#hire"], ["Products", "#systems"], ["What I build", "#services"], ["How I work", "#process"],
+	["Current projects", "#building-now"], ["Side projects", "#work"], ["Testimonials", "#testimonials"], ["Tools I use", "#tools"], ["Open roles", "#roles"],
+];
+---
+
+<footer id="contact">
+	<div class="wrap foot">
+		<div class="foot__top">
+			<div>
+				<p class="foot__pitch">Applied AI and growth specialist</p>
+				<p class="open">Open to AI engineering, GTM, business development and design engineering roles.</p>
+			</div>
+			<nav aria-label="Footer"><h2 class="tag">Quick links</h2><div>{links.map(([label, href]) => <a href={href}>{label}</a>)}</div></nav>
+			<div>
+				<h2 class="tag">Contact</h2>
+				<p><a class="link" href="mailto:nasif.fuad.arif@gmail.com">Email me</a></p>
+				<p>Dhaka, Bangladesh</p>
+				<p>Working worldwide, GMT+6</p>
+			</div>
+		</div>
+		<a class="word" href="#top" aria-label="Back to top">Nasif.Fuad</a>
+		<p class="end cap"><span>© {year} Nasif Fuad</span><span>Designed and built with Astro</span></p>
+	</div>
+</footer>
+
+<style>
+	footer { overflow: hidden; background: #000; scroll-margin-top: 2.9rem; }
+	.foot { padding-top: 4rem; container-type: inline-size; }
+	.foot__top { display: grid; grid-template-columns: 1.3fr 1.2fr 0.8fr; gap: 2.5rem; padding: 0 1.25rem 3.5rem; }
+	.foot__pitch { max-width: 9em; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05; letter-spacing: -0.035em; }
+	.open { max-width: 24rem; margin-top: 1.2rem; color: var(--soft); }
+	nav div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+	nav a { padding: 0.25rem 0; }
+	nav a:hover { color: var(--mute); }
+	.foot__top > div:last-child p { padding: 0.25rem 0; }
+	.word { display: block; border-top: 1px solid var(--line); padding: 0.06em 0 0.12em; font-size: 21.6cqw; font-weight: 520; line-height: 1; letter-spacing: -0.06em; text-align: center; white-space: nowrap; }
+	.end { display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 1.25rem 2.5rem; border-top: 1px solid var(--line); }
+
+	@media (max-width: 800px) {
+		.foot__top { grid-template-columns: 1fr; padding-inline: 1rem; }
+		.end { padding-inline: 1rem; }
+	}
+</style>

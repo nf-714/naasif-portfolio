@@ -1,0 +1,232 @@
+---
+const projects = [
+	{
+		name: "AI Engineering Course Platform",
+		role: "A learning platform for developers moving into AI engineering.",
+		description:
+			"A structured path from the math primer and machine learning through RAG, agents, evaluation, and production. It has 21 levels across 7 phases, with practice, progress tracking, and a Bangla language option.",
+		image: "/assets/images/side-projects/course-platform.webp",
+		imageAlt:
+			"Course platform home page showing the AI Engineering and Forward Deployed Engineering curriculum, with lesson navigation and progress tracking",
+		url: "https://ai.naasif.com/",
+		linkLabel: "Visit ai.naasif.com",
+	},
+	{
+		name: "Engineering Courses",
+		role: "Linked courses on system design and data-intensive applications.",
+		description:
+			"Two first-principles courses that build on each other, from system design fundamentals to the internals of data systems. The 190 lessons combine worked examples, architecture diagrams, and practice questions, with progress tracking throughout.",
+		image: "/assets/images/side-projects/engineering-courses.webp",
+		imageAlt:
+			"Engineering Courses home page showing the next lesson, overall progress, and two linked courses on system design and data-intensive applications",
+	},
+	{
+		name: "Scalaar.com",
+		role: "The website I am building for Scalaar.",
+		description:
+			"A site that explains how Scalaar builds AI systems for marketing and operations, so growing teams can get more done with the people they already have.",
+		image: "/assets/images/side-projects/scalaar-website.webp",
+		imageAlt:
+			"Scalaar home page with the headline Grow faster with the team you already have, beside example task and lead research cards",
+		url: "https://www.scalaar.com/",
+		linkLabel: "Visit Scalaar.com",
+	},
+];
+---
+
+<section id="side-projects" class="side" aria-labelledby="side-title">
+	<div class="side__inner">
+		<header class="side__header">
+			<p class="side__marker" data-reveal="up"><span>06 /</span> Side projects</p>
+			<h2 id="side-title" data-reveal="up">Three things I am building on the side.</h2>
+		</header>
+
+		<div class="side__list">
+			{
+				projects.map((project) => (
+					<article class="side-project" data-reveal="up">
+						<figure class="side-project__visual">
+							<img
+								src={project.image}
+								alt={project.imageAlt}
+								width="2000"
+								height="1254"
+								loading="lazy"
+								decoding="async"
+							/>
+						</figure>
+
+						<div class="side-project__copy">
+							<h3>{project.name}</h3>
+							<p class="side-project__role">{project.role}</p>
+							<p class="side-project__description">{project.description}</p>
+							{project.url && (
+								<a class="side-project__link" href={project.url} target="_blank" rel="noopener">
+									{project.linkLabel}
+									<svg aria-hidden="true" viewBox="0 0 14 14">
+										<path d="M2 12 12 2M12 2H3m9 0v9" />
+									</svg>
+								</a>
+							)}
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.side {
+		padding: clamp(6.5rem, 10vw, 10rem) 1.5rem;
+		background: var(--color-surface);
+		color: var(--color-ink);
+	}
+
+	.side__inner {
+		width: min(100%, 93rem);
+		margin-inline: auto;
+	}
+
+	.side__header {
+		display: grid;
+		grid-template-columns: minmax(12rem, 0.85fr) minmax(0, 2fr);
+		gap: clamp(2rem, 6vw, 7rem);
+		align-items: start;
+		margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+	}
+
+	.side__marker {
+		margin: 0;
+		padding-top: 0.7rem;
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.16em;
+		color: var(--color-dim);
+		text-transform: uppercase;
+	}
+
+	.side__marker span {
+		color: var(--color-main);
+	}
+
+	.side__header h2 {
+		max-width: 46rem;
+		margin: 0;
+		font-family: var(--font-display);
+		font-size: clamp(4.6rem, 7vw, 6rem);
+		font-weight: 500;
+		line-height: 0.82;
+		letter-spacing: -0.03em;
+		text-wrap: balance;
+	}
+
+	.side__list {
+		display: grid;
+		gap: clamp(3.5rem, 6vw, 6rem);
+	}
+
+	.side-project {
+		display: grid;
+		grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+		gap: clamp(2rem, 5vw, 5rem);
+		align-items: end;
+	}
+
+	.side-project__visual {
+		margin: 0;
+	}
+
+	.side-project__visual img {
+		width: 100%;
+		height: auto;
+	}
+
+	.side-project__copy h3 {
+		margin: 0 0 1.4rem;
+		font-size: clamp(1.45rem, 2vw, 2rem);
+		font-weight: 600;
+		line-height: 1.08;
+		letter-spacing: -0.035em;
+		text-wrap: balance;
+	}
+
+	.side-project__role,
+	.side-project__description {
+		max-width: 34rem;
+		margin: 0;
+		font-size: clamp(0.98rem, 1.15vw, 1.08rem);
+		line-height: 1.55;
+	}
+
+	.side-project__role {
+		font-weight: 600;
+	}
+
+	.side-project__description {
+		margin-top: 0.75rem;
+		color: var(--color-muted);
+	}
+
+	.side-project__link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-top: 1rem;
+		padding-block: 0.6rem;
+		font-weight: 600;
+		color: var(--color-main);
+		text-decoration: none;
+	}
+
+	.side-project__link:hover {
+		text-decoration: underline;
+		text-underline-offset: 0.3em;
+	}
+
+	.side-project__link svg {
+		width: 0.8rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 1.6;
+		transition: transform 180ms ease;
+	}
+
+	.side-project__link:hover svg {
+		transform: translate(0.15rem, -0.15rem);
+	}
+
+	@media (max-width: 850px) {
+		.side-project {
+			grid-template-columns: 1fr;
+			gap: 1.6rem;
+		}
+	}
+
+	@media (max-width: 760px) {
+		.side__header {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+
+		.side__marker {
+			padding-top: 0;
+		}
+
+		.side__header h2 {
+			font-size: clamp(4.3rem, 19vw, 5.8rem);
+		}
+	}
+
+	@media (max-width: 480px) {
+		.side {
+			padding: 6rem 1rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.side-project__link svg {
+			transition: none;
+		}
+	}
+</style>

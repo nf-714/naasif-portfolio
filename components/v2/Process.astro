@@ -1,0 +1,50 @@
+---
+import Visual from "./Visual.astro";
+const steps = [
+	{ visual: "idea", name: "Understand", text: "Learn the business context, data, people, tools and constraints." },
+	{ visual: "signal", name: "Find the signal", text: "Identify what is slowing the decision, workflow or next action." },
+	{ visual: "prototype", name: "Build", text: "Create the smallest useful combination of code, AI, analytics and human review." },
+	{ visual: "production", name: "Learn", text: "Put the work into use, observe what happens, and improve the next version." },
+] as const;
+---
+
+<section id="process" class="wrap sec">
+	<div class="process">
+		<header>
+			<p class="tag">How I work</p>
+			<h2 class="h">I start with the problem, <em>then choose the system.</em></h2>
+			<p>I take an idea all the way to production with the business in mind, much like a forward deployed engineer.</p>
+		</header>
+		<ol>
+			{steps.map((step, i) => (
+				<li style={`--i:${i}`}>
+					<div class="copy"><span class="cap">0{i + 1}</span><h3>{step.name}</h3><p>{step.text}</p></div>
+					<div class="field"><Visual name={step.visual} /></div>
+				</li>
+			))}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.process { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 3rem; }
+	header { position: sticky; top: 7rem; align-self: start; padding-left: 1.25rem; }
+	header p:not(.tag) { max-width: 24rem; margin-top: 1.4rem; color: var(--mute); }
+	ol { display: grid; gap: 0.75rem; }
+	li { position: sticky; top: calc(4.2rem + var(--i) * 3.4rem); border: 1px solid var(--line); background: var(--panel); }
+	.copy { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); padding: 0.95rem 1.25rem 1.2rem; }
+	.copy .cap { padding-top: 0.4rem; }
+	h3 { font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.02em; }
+	.copy p { grid-column: 2; margin-top: 0.7rem; color: var(--soft); }
+	.field { height: 23rem; }
+
+	@media (max-width: 860px) {
+		.process { grid-template-columns: 1fr; gap: 2.25rem; }
+		header { position: static; padding-inline: 1rem; }
+		.field { height: 20rem; }
+	}
+
+	@media (max-width: 860px), (max-height: 720px), (prefers-reduced-motion: reduce) {
+		li { position: static; }
+	}
+</style>

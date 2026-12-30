@@ -1,0 +1,18 @@
+---
+const items = ["AI engineering", "GTM and growth", "Business development", "Design engineering", "Human in the loop", "Dhaka, working worldwide"];
+---
+
+<section id="profile" class="strip" aria-label="Profile highlights">
+	<div>{[0, 1].map((copy) => <ul aria-hidden={copy ? "true" : undefined}>{items.map((item) => <li>{item}</li>)}</ul>)}</div>
+</section>
+
+<style>
+	.strip { overflow: hidden; border-block: 1px solid var(--line); }
+	div { display: flex; width: max-content; animation: strip 45s linear infinite; }
+	.strip:hover div { animation-play-state: paused; }
+	ul { display: flex; }
+	li { display: flex; align-items: center; height: 4.1rem; padding-inline: 2rem; font-size: 1.35rem; letter-spacing: -0.02em; white-space: nowrap; }
+	li::after { width: 0.45rem; height: 0.45rem; margin-left: 4rem; margin-right: -2.2rem; background: var(--blue); content: ""; }
+	@keyframes strip { to { transform: translateX(-50%); } }
+	@media (prefers-reduced-motion: reduce) { div { animation: none; } }
+</style>

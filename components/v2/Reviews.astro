@@ -1,0 +1,97 @@
+---
+const testimonials = [
+	{
+		name: "Shah Alam",
+		image: "/assets/images/testimonials/shah-alam.jpg",
+		alt: "Shah Alam",
+		role: "CTO, Tork",
+		linkedin: "https://www.linkedin.com/in/shahshaikat/",
+		body: "Nasif brought a practical growth mindset to Tork. He supported our business development work while strengthening how we presented the brand across LinkedIn and Facebook.",
+	},
+	{
+		name: "Mahathir Md Al Reza",
+		image: "/assets/images/testimonials/mahathir-md-al-reza.jpg",
+		alt: "Mahathir Md Al Reza",
+		role: "First manager",
+		linkedin: "https://www.linkedin.com/in/mahathirmdalreza/",
+		body: "I worked with Nasif at the beginning of his career as a marketing intern. He was curious, dependable, and eager to turn feedback into better work.",
+	},
+	{
+		name: "Mustafa Hasan Walid",
+		image: "/assets/images/testimonials/mustafa-hasan-walid.jpg",
+		alt: "Mustafa Hasan Walid",
+		role: "Business development",
+		linkedin: "https://www.linkedin.com/in/mustafa-hasan-walid-4b4a5924b/",
+		body: "Nasif was a thoughtful partner in our business development work. He combined initiative with a clear understanding of what needed to move forward next.",
+	},
+	{
+		name: "Taher Ahmed",
+		image: "/assets/images/testimonials/taher-ahmed.jpg",
+		alt: "Taher Ahmed",
+		role: "Web design + SEO",
+		linkedin: "https://www.linkedin.com/in/mrsheikhtaher/",
+		body: "Working alongside Nasif on website design and SEO was smooth and collaborative. He cared about both the quality of the experience and how people would find it.",
+	},
+];
+---
+
+<section id="testimonials" class="wrap sec">
+	<header class="sec__head">
+		<div data-reveal>
+			<p class="tag">Testimonials</p>
+			<h2 class="h">Good work travels <em>through people.</em></h2>
+		</div>
+		<p>A few of the people and teams I have worked alongside.</p>
+	</header>
+	<ul data-reviews tabindex="0" aria-label="Testimonials, scroll sideways for more">
+		{testimonials.map((t) => (
+			<li>
+				<img src={t.image} alt={t.name} width="800" height="800" loading="lazy" decoding="async" />
+				<div>
+					<p class="cap">{t.role}</p>
+					<blockquote>“{t.body}”</blockquote>
+					<a class="link" href={t.linkedin} target="_blank" rel="noopener">{t.name}</a>
+				</div>
+			</li>
+		))}
+	</ul>
+	<div class="nav">
+		<span class="cap"><b data-review-count>1</b> / {testimonials.length}</span>
+		<button type="button" data-review-step="-1" aria-label="Previous testimonial">←</button>
+		<button type="button" data-review-step="1" aria-label="Next testimonial">→</button>
+	</div>
+</section>
+
+<script>
+	const list = document.querySelector<HTMLElement>("[data-reviews]")!;
+	const count = document.querySelector("[data-review-count]")!;
+	const total = list.children.length;
+	const current = () => Math.round(list.scrollLeft / list.clientWidth);
+	const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+	document.querySelectorAll<HTMLElement>("[data-review-step]").forEach((button) =>
+		button.addEventListener("click", () => {
+			const next = (current() + Number(button.dataset.reviewStep) + total) % total;
+			list.scrollTo({ left: next * list.clientWidth, behavior: calm.matches ? "auto" : "smooth" });
+		}),
+	);
+	list.addEventListener("scroll", () => (count.textContent = String(current() + 1)), { passive: true });
+</script>
+
+<style>
+	ul { display: flex; overflow-x: auto; border-block: 1px solid var(--line); scroll-snap-type: x mandatory; scrollbar-width: none; }
+	li { flex: 0 0 100%; display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); background: var(--panel); scroll-snap-align: start; }
+	img { width: 100%; height: 100%; max-height: 27rem; filter: grayscale(1); object-fit: cover; }
+	li > div { align-self: center; padding: 2rem clamp(1.25rem, 4vw, 3.5rem); }
+	blockquote { margin: 1.2rem 0 1.8rem; font-size: clamp(1.35rem, 2.4vw, 2.1rem); line-height: 1.25; letter-spacing: -0.025em; text-wrap: pretty; }
+	.nav { display: flex; justify-content: flex-end; align-items: center; gap: 0.5rem; padding: 0.75rem; }
+	.nav span { margin-right: auto; padding-left: 0.5rem; }
+	.nav b { font-weight: inherit; }
+	button { width: 2.9rem; height: 2.9rem; border: 1px solid #3a3a3a; cursor: pointer; }
+	button:hover { background: #1c1c1c; }
+
+	@media (max-width: 760px) {
+		li { grid-template-columns: 1fr; align-content: start; }
+		img { height: 19rem; }
+		li > div { align-self: start; }
+	}
+</style>

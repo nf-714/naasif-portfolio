@@ -1,0 +1,81 @@
+---
+const work = "/assets/images/v2/work/";
+const shots = "/assets/images/side-projects/";
+const projects = [
+	{
+		name: "Scalaar.com", kind: "Website · design and code", field: "steel", url: "https://www.scalaar.com/",
+		title: "A website that shows growing teams what AI can take off their plate.",
+		text: "I design the pages and write the code behind them.",
+		facts: [["Design", "Interface"], ["Code", "Front end"]],
+		desktop: `${shots}scalaar-website.webp`, phone: `${work}scalaar-phone.webp`,
+	},
+	{
+		name: "ai.naasif.com", kind: "Course · AI engineering", field: "ember", url: "https://ai.naasif.com/",
+		title: "An AI engineering course that grows as I learn.",
+		text: "From the math primer through RAG, agents and production, for developers.",
+		facts: [["21", "Levels"], ["7", "Phases"]],
+		desktop: `${work}course-desktop.webp`, phone: `${work}course-phone.webp`,
+	},
+	{
+		name: "Engineering Courses", kind: "Course · system design", field: "moss",
+		title: "Two linked courses on system design and data-intensive applications.",
+		text: "Worked examples, diagrams and practice questions, with progress saved.",
+		facts: [["190", "Lessons"], ["2", "Courses"]],
+		desktop: `${shots}engineering-courses.webp`,
+	},
+];
+---
+
+<section id="work" class="wrap sec">
+	<span id="side-projects"></span>
+	<header class="sec__head">
+		<div data-reveal>
+			<p class="tag">Recent work</p>
+			<h2 class="h">Real products, <em>built on the side.</em></h2>
+		</div>
+		<p>A company website and two course platforms that I design and build.</p>
+	</header>
+
+	{projects.map((p) => (
+		<article>
+			<div class:list={["shot", !p.phone && "shot--solo"]} style={`background-image:url(/assets/images/v2/fields/${p.field}.webp)`}>
+				<img class="shot__desktop" src={p.desktop} alt={`${p.name} home page`} loading="lazy" decoding="async" data-reveal />
+				{p.phone && <img class="shot__phone" src={p.phone} alt={`${p.name} on a phone`} loading="lazy" decoding="async" data-reveal style="--reveal-delay:120ms" />}
+			</div>
+			<div class="info">
+				<div><h3>{p.name}</h3><p class="cap">{p.kind}</p></div>
+				<div>
+					<p class="info__title">{p.title}</p>
+					<p>{p.text}</p>
+					{p.url && <a class="link" href={p.url} target="_blank" rel="noopener">Visit {p.name}</a>}
+				</div>
+				<dl>{p.facts.map(([n, label]) => <div><dd>{n}</dd><dt class="cap">{label}</dt></div>)}</dl>
+			</div>
+		</article>
+	))}
+</section>
+
+<style>
+	article + article { margin-top: 2.6rem; }
+	.shot { position: relative; overflow: hidden; height: clamp(17rem, 47vw, 36rem); background-size: cover; background-position: 50%; }
+	.shot img { position: absolute; border: 1px solid rgba(255, 255, 255, 0.2); height: auto; max-width: none; }
+	.shot__desktop { top: 13%; left: 6%; width: 70%; border-radius: 0.75rem; }
+	.shot__phone { top: 24%; right: 6%; width: 22%; border-radius: clamp(0.7rem, 2vw, 1.8rem); outline: clamp(3px, 0.5vw, 7px) solid #0b0b0c; }
+	.shot--solo .shot__desktop { left: 13%; width: 74%; }
+	.info { display: grid; grid-template-columns: 23% 1fr 28%; border-bottom: 1px solid var(--line); }
+	.info > * { padding: 1.5rem 1.4rem 1.8rem; }
+	.info > * + * { border-left: 1px solid var(--line); }
+	h3 { margin-bottom: 0.5rem; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; }
+	.info p:not(.cap) { color: var(--mute); }
+	.info p.info__title:not(.cap) { margin-bottom: 0.4rem; color: var(--ink); font-size: 1.25rem; line-height: 1.3; letter-spacing: -0.015em; }
+	.link { display: inline-block; margin-top: 1rem; }
+	dl { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 1rem; }
+	dd { font-size: 2.2rem; line-height: 1; letter-spacing: -0.035em; }
+	dt { margin-top: 0.7rem; }
+
+	@media (max-width: 900px) {
+		.info { grid-template-columns: 1fr; }
+		.info > * { padding: 1.2rem 1rem; }
+		.info > * + * { padding-top: 0; border: 0; }
+	}
+</style>

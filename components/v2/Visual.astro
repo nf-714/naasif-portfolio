@@ -1,0 +1,415 @@
+---
+/* Flat interface and 2D line visuals. Decorative: the text beside them says the same thing. */
+interface Props {
+	name:
+		| "signal" | "decision" | "teams" | "leads" | "design" | "rag"
+		| "idea" | "prototype" | "production"
+		| "prospects" | "capture" | "operations" | "agents" | "analytics" | "app"
+		| "scalaar" | "filo";
+}
+const { name } = Astro.props;
+const img = "/assets/images/v2/";
+const fields: Record<string, string> = {
+	signal: "moss", decision: "ember", teams: "steel", leads: "ember", design: "moss", rag: "steel",
+	idea: "ember", prototype: "steel", production: "moss",
+	scalaar: "steel", filo: "ember",
+};
+const field = fields[name];
+const tools = ["hubspot", "gmail", "slack", "googledrive", "notion"];
+const teams = [
+	{ src: "the-tork-white.webp", w: 74, h: 26 },
+	{ src: "puku-white.svg", w: 20, h: 25, text: "Puku" },
+	{ src: "ai-deployed-white.webp", w: 104, h: 26 },
+];
+/* Agent: a loader-style dot screen. */
+const dots = Array.from({ length: 49 }, (_, i) => ({ x: i % 7, y: Math.floor(i / 7) }));
+---
+
+<div class:list={["v", `v--${name}`, field && "v--field"]} style={field && `--field:url(${img}fields/${field}.webp)`} aria-hidden="true" data-visual>
+	{name === "teams" && (
+		<svg viewBox="0 0 480 380">
+			<rect class="card" x="24" y="40" width="432" height="300" rx="14" />
+			{teams.map((team, i) => {
+				const y = 102 + i * 88;
+				return (
+					<g>
+						<path class="wire flow" d={`M196 ${y}C270 ${y} 262 190 322 190`} />
+						<rect class="node" x="46" y={y - 27} width="150" height="54" rx="8" />
+						{team.text ? (
+							<><image href={`${img}logos/${team.src}`} x="80" y={y - 12.5} width={team.w} height={team.h} /><text x="110" y={y + 7} class="t20">{team.text}</text></>
+						) : (
+							<image href={`${img}logos/${team.src}`} x={121 - team.w / 2} y={y - team.h / 2} width={team.w} height={team.h} />
+						)}
+					</g>
+				);
+			})}
+			<circle class="node" cx="362" cy="190" r="42" />
+			<clipPath id="v-avatar"><circle cx="362" cy="190" r="36" /></clipPath>
+			<image href={`${img}avatar.webp`} x="326" y="154" width="72" height="72" clip-path="url(#v-avatar)" />
+			<text x="362" y="256" class="mid">Nasif</text>
+		</svg>
+	)}
+
+	{name === "leads" && (
+		<svg viewBox="0 0 480 380">
+			<rect class="card" x="24" y="34" width="432" height="312" rx="14" />
+			<path class="wire flow" d="M136 92H190M290 92H344M394 118C394 176 330 168 330 226" />
+			<path class="wire wire--off" d="M394 118C394 176 146 168 146 226" />
+			<circle class="spark" r="5" style="offset-path:path('M136 92H394V118C394 176 330 168 330 226')" />
+			{[["Find", 46], ["Enrich", 200], ["Qualify", 344]].map(([label, x], i) => (
+				<g>
+					<rect class:list={["node", i === 2 && "node--on"]} x={x} y="66" width={i === 0 ? 90 : i === 1 ? 90 : 100} height="52" rx="8" />
+					<text class="mid" x={Number(x) + (i === 2 ? 50 : 45)} y="97">{label}</text>
+				</g>
+			))}
+			<text class="mid mute" x="252" y="180">No</text>
+			<text class="mid" x="380" y="190">Yes</text>
+			<rect class="node node--off" x="46" y="226" width="184" height="88" rx="8" />
+			<text class="mute" x="64" y="256">Not a fit</text>
+			<path class="bar bar--off" d="M64 276h110M64 292h70" />
+			<rect class="node" x="248" y="226" width="186" height="88" rx="8" />
+			<text x="266" y="256">Follow up</text>
+			<path class="bar" d="M266 276h130M266 292h86" />
+		</svg>
+	)}
+
+	{name === "design" && (
+		<div class="win">
+			<div class="win__bar"><i /><i /><i /><span>scalaar.com</span></div>
+			<div class="win__body">
+				<img src="/assets/images/side-projects/scalaar-website.webp" alt="" width="2000" height="1254" loading="lazy" />
+				<div class="wire-ui"><b /><b /><b /><span /><span /><em /></div>
+			</div>
+			<div class="win__foot"><span>Design</span><span>Code</span></div>
+		</div>
+	)}
+
+	{name === "rag" && (
+		<svg viewBox="0 0 480 380">
+			<rect class="card" x="24" y="24" width="432" height="332" rx="14" />
+			{tools.map((tool, i) => {
+				const y = 62 + i * 64;
+				return (
+					<g>
+						<path class="wire flow" d={`M88 ${y}C160 ${y} 140 190 202 190`} />
+						<rect class="node" x="46" y={y - 21} width="42" height="42" rx="8" />
+						<image href={`${img}logos/stack/${tool}.svg`} x="57" y={y - 10} width="20" height="20" />
+					</g>
+				);
+			})}
+			<path class="wire wire--on" d="M266 190H298" />
+			<rect class="node node--on" x="202" y="158" width="64" height="64" rx="10" />
+			<text class="mid" x="234" y="196">RAG</text>
+			<rect class="node" x="298" y="118" width="138" height="144" rx="10" />
+			<text class="small mute" x="312" y="143">Which deals</text>
+			<text class="small mute" x="312" y="161">need a reply?</text>
+			<path class="bar" d="M312 187h108M312 204h88M312 221h100" />
+			<text class="small on" x="312" y="248">From Gmail</text>
+		</svg>
+	)}
+
+	{name === "idea" && (
+		<div class="ui ui--light">
+			<p class="ui__top"><span>New note</span><span>Today</span></p>
+			<p class="ui__big">What if follow-up<br />ran itself?<i class="caret" /></p>
+		</div>
+	)}
+
+	{name === "signal" && (
+		<div class="ui">
+			<p class="ui__top"><span>Open enquiries</span><span>Waiting</span></p>
+			<ul class="rows">
+				<li><span>Pricing question</span><em>1 hour</em></li>
+				<li><span>Demo request</span><em class="ask">4 days</em></li>
+				<li><span>New sign-up</span><em>2 hours</em></li>
+			</ul>
+			<p class="ui__foot">Demo requests have no owner</p>
+		</div>
+	)}
+
+	{name === "decision" && (
+		<div class="ui">
+			<p class="ui__top"><span>Decision</span><span>This week</span></p>
+			<p class="ui__big">Give every demo request an owner.</p>
+			<ul class="checks"><li>Data checked</li><li>Workflow ready</li><li>Team agrees</li></ul>
+		</div>
+	)}
+
+	{name === "prototype" && (
+		<div class="ui">
+			<p class="ui__top"><span>Prototype</span><span>v1</span></p>
+			<div class="proto"><b /><span /><span /><em>Approve</em></div>
+			<svg class="cursor" viewBox="0 0 20 20"><path d="M2 2l6 15 2.4-6.2L17 8.5z" /></svg>
+			<p class="note">Make this one tap</p>
+		</div>
+	)}
+
+	{name === "production" && (
+		<div class="ui">
+			<p class="ui__top"><span>Follow-up</span><span class="live">Live</span></p>
+			<ul class="checks"><li>Tests passed</li><li>A person approves</li><li>In daily use</li></ul>
+			<div class="ticks">{Array.from({ length: 36 }, () => <i />)}</div>
+		</div>
+	)}
+
+	{name === "prospects" && (
+		<svg viewBox="0 0 320 190">
+			{[20, 45, 70, 120, 145, 170].map((y) => <path class="wire" d={`M20 ${y}H70C150 ${y} 130 95 210 95`} />)}
+			<path class="wire wire--on flow" d="M20 95H296M286 88l10 7-10 7" />
+		</svg>
+	)}
+	{name === "capture" && (
+		<svg viewBox="0 0 320 190">
+			{[["Form", 18], ["Chat", 74], ["Email", 130]].map(([label, y]) => (
+				<g>
+					<path class="wire" d={`M92 ${Number(y) + 20}C140 ${Number(y) + 20} 130 95 174 95`} />
+					<rect class="box" x="20" y={y} width="72" height="40" rx="6" /><text class="mid" x="56" y={Number(y) + 25}>{label}</text>
+				</g>
+			))}
+			<rect class="fill" x="174" y="69" width="52" height="52" rx="8" />
+			<path class="wire" d="M226 95H292M282 88l10 7-10 7" />
+		</svg>
+	)}
+	{name === "operations" && (
+		<svg viewBox="0 0 320 190">
+			{Array.from({ length: 28 }, (_, i) => {
+				const a = (i / 28) * Math.PI * 2;
+				const p = (r: number) => `${(160 + Math.cos(a) * r).toFixed(1)} ${(95 + Math.sin(a) * r).toFixed(1)}`;
+				return <path class="wire" d={`M${p(26)}L${p(i % 7 === 0 ? 84 : 66)}`} />;
+			})}
+			<rect class="fill" x="141" y="76" width="38" height="38" rx="8" />
+			{[[244, 95], [160, 11], [76, 95], [160, 179]].map(([x, y]) => <circle class="dot" cx={x} cy={y} r="4" />)}
+		</svg>
+	)}
+	{name === "agents" && (
+		<div class="loader">
+			<svg viewBox="0 0 70 70">{dots.map((d) => <rect x={d.x * 10 + 1.5} y={d.y * 10 + 1.5} width="7" height="7" rx="1.5" style={`animation-delay:${(d.x + d.y) * -130}ms`} />)}</svg>
+			<span>Drafting reply</span>
+		</div>
+	)}
+	{name === "analytics" && (
+		<svg viewBox="0 0 320 190">
+			<defs><pattern id="v-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V6" stroke="#5c5c5c" stroke-width="2" /></pattern></defs>
+			{[[28, 70], [84, 104], [196, 86], [252, 120]].map(([x, h]) => <rect x={x} y={170 - h} width="42" height={h} fill="url(#v-hatch)" />)}
+			<rect class="fill" x="140" y="136" width="42" height="34" />
+			<path class="wire wire--dash" d="M20 78H304" /><path class="wire" d="M20 170H304" />
+			<text class="mid" x="161" y="124">Fix next</text>
+		</svg>
+	)}
+	{name === "app" && (
+		<svg viewBox="0 0 320 190">
+			<rect class="box" x="40" y="18" width="240" height="154" rx="8" /><path class="wire" d="M40 46H280M104 46V172" />
+			{[72, 104, 136].map((y, i) => (
+				<g>
+					<path class="wire" d={`M56 ${y}H88M122 ${y}H${200 - i * 18}`} />
+					<rect class={i === 0 ? "fill" : "box"} x="232" y={y - 8} width="30" height="16" rx="8" />
+					<circle class={i === 0 ? "knob" : "dot"} cx={i === 0 ? 254 : 240} cy={y} r="5" />
+				</g>
+			))}
+		</svg>
+	)}
+
+	{name === "scalaar" && (
+		<div class="ui">
+			<p class="ui__top"><span>Today’s work</span><span>AI, with your approval</span></p>
+			<ul class="rows">
+				<li><span>Lead research</span><em class="run">Running</em></li>
+				<li><span>Weekly report</span><em>Done</em></li>
+				<li><span>Reply to new enquiry</span><em class="ask">Needs you</em></li>
+			</ul>
+			<div class="ticks">{Array.from({ length: 36 }, () => <i />)}</div>
+		</div>
+	)}
+	{name === "filo" && (
+		<div class="ui chat">
+			<p class="ui__top"><span>Filo</span><span>Sales agent</span></p>
+			<p class="in">Would this work for a team of twelve?</p>
+			<p class="out">Yes. Want to see it with your own leads this week?</p>
+			<p class="in">Thursday is good.</p>
+			<p class="ui__foot">Next step: book Thursday</p>
+		</div>
+	)}
+</div>
+
+<script>
+	/* Motion runs only while a visual is on screen. */
+	const seen = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("is-on", e.isIntersecting)));
+	document.querySelectorAll("[data-visual]").forEach((el) => seen.observe(el));
+</script>
+
+<style>
+	.v {
+		position: relative;
+		display: grid;
+		place-items: center;
+		container-type: size;
+		overflow: hidden;
+		width: 100%;
+		height: 100%;
+		color: var(--ink);
+	}
+
+	.v--field {
+		background: var(--field) 50% / cover;
+	}
+
+	.v svg {
+		width: 100%;
+		height: 100%;
+		fill: none;
+	}
+
+	.v > svg {
+		max-width: 40rem;
+		max-height: 32rem;
+	}
+
+	.v--field > svg {
+		width: 92%;
+		height: 94%;
+	}
+
+	text {
+		fill: var(--ink);
+		font: 450 15px var(--font);
+	}
+
+	.t20 { font-size: 19px; font-weight: 600; }
+	.small { font-size: 13px; }
+	.mid { text-anchor: middle; }
+	.mute { fill: #a3a3a3; }
+	.on { fill: #9dbaff; }
+
+	.card { fill: rgba(12, 12, 13, 0.9); stroke: rgba(255, 255, 255, 0.14); }
+	.node { fill: #1b1b1d; stroke: #3d3d40; }
+	.node--on { fill: #2352c9; stroke: var(--blue); }
+	.node--off { stroke-dasharray: 4 4; fill: none; }
+	.wire { stroke: #8b8b8f; stroke-width: 1.3; }
+	.wire--on { stroke: var(--blue); }
+	.wire--off { stroke: #57575b; stroke-dasharray: 4 5; }
+	.wire--dash { stroke: var(--soft); stroke-dasharray: 5 5; }
+	.flow { stroke: var(--blue); stroke-dasharray: 5 5; animation: v-flow 1.4s linear infinite paused; }
+	.bar { stroke: #77777c; stroke-width: 6; }
+	.bar--off { stroke: #333336; }
+	.box { stroke: #8b8b8f; stroke-width: 1.3; }
+	.fill { fill: var(--blue); }
+	.dot { fill: var(--ink); }
+	.knob { fill: #fff; }
+	.spark { fill: #fff; offset-distance: 60%; animation: v-travel 4.5s linear infinite paused; }
+
+	.is-on .flow,
+	.is-on .spark,
+	.is-on .loader rect,
+	.is-on .caret { animation-play-state: running; }
+
+	@keyframes v-flow { to { stroke-dashoffset: -20; } }
+	@keyframes v-travel { from { offset-distance: 0; } to { offset-distance: 100%; } }
+
+	/* Interface cards */
+	.ui {
+		position: relative;
+		width: min(84cqw, 23rem);
+		padding: 1.1rem;
+		border: 1px solid rgba(255, 255, 255, 0.12);
+		border-radius: 0.75rem;
+		background: rgba(14, 14, 15, 0.94);
+		font-size: 0.95rem;
+		line-height: 1.35;
+	}
+
+	.ui--light {
+		background: #f3f1ec;
+		color: #161616;
+	}
+
+	.ui__top {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		font-size: 0.82rem;
+	}
+
+	.ui__top span:last-child { color: #8d8d8d; }
+	.ui--light .ui__top span:last-child { color: #6b6965; }
+
+	.ui__big {
+		margin-top: 3.2rem;
+		font-size: 1.55rem;
+		line-height: 1.15;
+		letter-spacing: -0.03em;
+	}
+
+	.caret {
+		display: inline-block;
+		width: 2px;
+		height: 1em;
+		margin-left: 0.2rem;
+		background: var(--ember);
+		vertical-align: -0.12em;
+		animation: v-blink 1.1s steps(2) infinite paused;
+	}
+
+	@keyframes v-blink { 50% { opacity: 0; } }
+
+	.proto {
+		display: grid;
+		gap: 0.55rem;
+		margin-top: 1rem;
+	}
+
+	.proto b { height: 4.5rem; border: 1px dashed #57575b; }
+	.proto span { width: 85%; height: 0.5rem; background: #333336; }
+	.proto span + span { width: 55%; }
+	.proto em { justify-self: end; padding: 0.4rem 0.8rem; outline: 1.5px solid var(--blue); outline-offset: 3px; background: var(--ink); color: #111; font-size: 0.82rem; font-style: normal; }
+
+	.ui .cursor { position: absolute; right: 0.4rem; bottom: -0.55rem; width: 1.3rem; height: 1.3rem; fill: var(--blue); }
+	.note { position: absolute; right: -0.6rem; bottom: -2.4rem; padding: 0.3rem 0.6rem; background: var(--blue); color: #06122e; font-size: 0.82rem; font-weight: 500; }
+
+	.live { display: inline-flex; align-items: center; gap: 0.4rem; }
+	.ui__top .live { color: #a9cf9c; }
+	.live::before { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: currentColor; content: ""; }
+
+	.checks { display: grid; gap: 0.55rem; margin-top: 1.6rem; }
+	.checks li::before { margin-right: 0.6rem; color: #a9cf9c; content: "✓"; }
+
+	.ticks { display: flex; gap: 3px; height: 0.8rem; margin-top: 1.2rem; }
+	.ticks i { flex: 1; background: #333336; }
+	.ticks i:nth-child(-n + 26) { background: #8fb584; }
+	.v--scalaar .ticks i:nth-child(-n + 26) { background: var(--blue); }
+
+	.rows { margin-top: 0.8rem; }
+	.rows li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.7rem 0; border-top: 1px solid #2a2a2c; }
+	.rows em { color: #8d8d8d; font-style: normal; }
+	.rows .run { color: #9dbaff; }
+	.rows .ask { color: #f5a27c; }
+
+	.chat { display: grid; gap: 0.6rem; }
+	.chat .in, .chat .out { width: fit-content; max-width: 82%; padding: 0.55rem 0.75rem; border-radius: 0.5rem; background: #29292b; }
+	.chat .out { justify-self: end; background: #f3f1ec; color: #161616; }
+	.ui__foot { margin-top: 0.3rem; padding-top: 0.8rem; border-top: 1px solid #2a2a2c; color: #f5a27c; }
+
+	/* Wireframe on the left, the real page on the right */
+	.win { width: min(90cqw, 38rem); overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 0.7rem; background: #0e0e0f; font-size: 0.8rem; }
+	.win__bar { display: flex; align-items: center; gap: 0.35rem; padding: 0.6rem 0.8rem; color: #a3a3a3; }
+	.win__bar i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #3d3d40; }
+	.win__bar span { margin-left: 0.5rem; }
+	.win__body { position: relative; }
+	.win img { width: 100%; height: auto; }
+	.wire-ui { position: absolute; inset: 0 50% 0 0; display: grid; align-content: center; justify-items: start; gap: 5%; padding: 6%; border-right: 1.5px solid var(--blue); background: #131315; }
+	.wire-ui b { width: 80%; height: 1.1rem; border: 1px dashed #77777c; }
+	.wire-ui b + b { width: 62%; }
+	.wire-ui span { width: 70%; height: 0.35rem; background: #3d3d40; }
+	.wire-ui em { width: 5rem; height: 1.4rem; border: 1px solid var(--blue); }
+	.win__foot { display: grid; grid-template-columns: 1fr 1fr; }
+	.win__foot span { padding: 0.6rem 0.8rem; }
+	.win__foot span + span { border-left: 1.5px solid var(--blue); }
+
+	.loader { display: flex; align-items: center; gap: 1.1rem; padding: 1.1rem 1.6rem; border: 1px solid #333; background: #050505; font-size: 1.35rem; letter-spacing: -0.02em; }
+	.loader svg { width: 3.4rem; height: 3.4rem; }
+	.loader rect { fill: var(--blue); animation: v-dot 1.8s ease-in-out infinite paused; }
+	@keyframes v-dot { 0%, 100% { opacity: 0.12; } 50% { opacity: 1; } }
+
+	@media (prefers-reduced-motion: reduce) {
+		.v *, .is-on * { animation: none !important; }
+	}
+</style>

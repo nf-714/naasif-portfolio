@@ -1,0 +1,57 @@
+---
+const svg = "/assets/images/v2/tools/";
+const png = "/assets/tools/";
+const bands = [
+	{ name: "Agentic engineering", text: "Build, orchestrate and verify.", tools: [["Cursor", `${png}cursor.png`], ["Codex", `${svg}openai.svg`], ["OpenCode", `${png}opencode.png`], ["Antigravity", `${png}antigravity.png`]] },
+	{ name: "GTM systems", text: "Find, enrich and reach opportunities.", tools: [["Instantly", `${png}instantly.png`], ["Apify", `${png}apify.png`], ["LinkedIn Sales Navigator", `${svg}linkedin.svg`]] },
+	{
+		name: "Frameworks and libraries", text: "Production foundations with a clear job.",
+		tools: [
+			["Python", `${svg}python.svg`, "AI agents"], ["LangChain", `${svg}langchain.svg`, "Agent apps"], ["LangGraph", `${svg}langgraph.svg`, "Stateful agents"], ["Mastra.ai", `${png}mastra.png`, "TypeScript agents"], ["NestJS", `${svg}nestjs.svg`, "Business logic"],
+			["Better Auth", `${png}better-auth.png`, "Authentication"], ["Astro", `${svg}astro.svg`, "Landing pages"], ["React", `${svg}react.svg`, "Dashboards"], ["shadcn/ui", `${svg}shadcnui.svg`, "Components"], ["Figma", `${svg}figma.svg`, "Interface design"],
+		],
+	},
+];
+---
+
+<section id="tools" class="wrap sec">
+	<header class="sec__head">
+		<div data-reveal>
+			<p class="tag">Tools I use</p>
+			<h2 class="h">The stack <em>behind the systems.</em></h2>
+		</div>
+		<p>For moving from a business problem to a working product, pipeline or decision.</p>
+	</header>
+	{bands.map((band) => (
+		<div class="band">
+			<div class="band__head"><h3>{band.name}</h3><p>{band.text}</p></div>
+			<ul style={`--n:${Math.min(band.tools.length, 5)}`}>
+				{band.tools.map(([name, src, use]) => (
+					<li><img class:list={src.startsWith(png) && "gray"} src={src} alt="" width="32" height="32" loading="lazy" /><div>{name}{use && <small>{use}</small>}</div></li>
+				))}
+			</ul>
+		</div>
+	))}
+</section>
+
+<style>
+	.band { display: grid; grid-template-columns: 17rem minmax(0, 1fr); border: solid var(--line); border-width: 1px 0; }
+	.band + .band { margin-top: 0.75rem; }
+	.band__head { padding: 1.4rem 1.25rem; }
+	h3 { font-size: 1.4rem; line-height: 1.15; letter-spacing: -0.02em; }
+	.band p, small { color: var(--mute); }
+	.band p { margin-top: 0.4rem; }
+	ul { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 1px; border-left: 1px solid var(--line); background: var(--line); }
+	li { display: flex; flex-direction: column; justify-content: space-between; gap: 2.2rem; min-height: 10rem; padding: 1.4rem 1.1rem; background: var(--panel); line-height: 1.3; }
+	img { width: 1.9rem; height: 1.9rem; object-fit: contain; }
+	.gray { border-radius: 5px; filter: grayscale(1); }
+	small { display: block; font-size: 0.85rem; }
+
+	@media (max-width: 960px) {
+		.band { grid-template-columns: 1fr; }
+		ul { grid-template-columns: repeat(2, 1fr); border-left: 0; border-top: 1px solid var(--line); }
+		li { min-height: 8rem; padding-inline: 1rem; }
+		li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+		.band__head { padding-inline: 1rem; }
+	}
+</style>

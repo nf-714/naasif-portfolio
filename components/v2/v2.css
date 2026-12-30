@@ -1,0 +1,145 @@
+/* /v2 only. One grotesque, near-black ground, hairline frame, square corners. */
+:root {
+	--bg: #0a0a0a;
+	--panel: #111;
+	--line: #262626;
+	--ink: #f5f5f5;
+	--soft: #bdbdbd;
+	--mute: #8f8f8f;
+	--dim: #6f6f6f;
+	--blue: #5b8cff;
+	--ember: #f0713a;
+	--font: "Host Grotesk Variable", "Helvetica Neue", Arial, sans-serif;
+	--background-secondary: var(--bg);
+	--color-main: var(--ink);
+	--color-secondary: var(--bg);
+	font-family: var(--font);
+	color-scheme: dark;
+}
+
+body {
+	background: var(--bg);
+	color: var(--ink);
+	font: 400 1rem/1.5 var(--font);
+	-webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+	width: min(100% - 1.5rem, 75.625rem);
+	margin-inline: auto;
+	border-inline: 1px solid var(--line);
+}
+
+.sec {
+	padding-block: clamp(4.5rem, 8vw, 7rem) 0;
+	scroll-margin-top: 2.9rem;
+}
+
+.sec__head {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 1rem 3rem;
+	align-items: end;
+	padding: 0 1.25rem 2.25rem;
+}
+
+.sec__head > p {
+	max-width: 21rem;
+	color: var(--mute);
+}
+
+.tag {
+	display: table;
+	margin-bottom: 1.1rem;
+	padding: 0.2rem 0.45rem;
+	background: var(--ink);
+	color: var(--bg);
+}
+
+.cap,
+.tag {
+	font-size: 0.75rem;
+	line-height: 1.2;
+	letter-spacing: 0.03em;
+	text-transform: uppercase;
+}
+
+.cap {
+	color: var(--mute);
+}
+
+.h {
+	font-size: clamp(2.3rem, 4.45vw, 4rem);
+	font-weight: 450;
+	line-height: 1.02;
+	letter-spacing: -0.035em;
+	text-wrap: balance;
+}
+
+.h em,
+.dim {
+	color: var(--dim);
+	font-style: normal;
+}
+
+.btn {
+	display: inline-flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 2.5rem;
+	min-height: 3.2rem;
+	padding: 0 1.1rem;
+	border: 1px solid #3a3a3a;
+	color: var(--ink);
+	transition: background-color 160ms ease, color 160ms ease;
+}
+
+.btn::after {
+	width: 0.42rem;
+	height: 0.42rem;
+	border: solid currentColor;
+	border-width: 1.4px 1.4px 0 0;
+	content: "";
+	rotate: 45deg;
+}
+
+.btn:hover {
+	background: #1c1c1c;
+}
+
+.btn--solid {
+	border-color: var(--ink);
+	background: var(--ink);
+	color: var(--bg);
+}
+
+.btn--solid:hover {
+	background: #d6d6d6;
+}
+
+.link {
+	border-bottom: 1px solid currentColor;
+	color: var(--ink);
+}
+
+.link:hover {
+	color: var(--soft);
+}
+
+/* Reveal: a short rise out of a blur. */
+.motion-ready [data-reveal] {
+	--reveal-distance: 1rem;
+	filter: blur(8px);
+	transition-property: opacity, transform, filter;
+}
+
+.motion-ready [data-reveal].is-visible {
+	filter: none;
+}
+
+@media (max-width: 760px) {
+	.sec__head {
+		grid-template-columns: 1fr;
+		padding-inline: 1rem;
+	}
+}

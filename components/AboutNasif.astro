@@ -1,5 +1,9 @@
 ---
-const portrait = "/assets/images/nasif-multidisciplinary.png";
+interface Props {
+	portrait?: string;
+}
+
+const { portrait = "/assets/images/nasif-multidisciplinary.png" } = Astro.props;
 ---
 
 <section class="about-nasif" aria-labelledby="about-nasif-title">

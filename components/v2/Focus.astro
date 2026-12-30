@@ -1,0 +1,41 @@
+---
+import DotScreen from "./DotScreen.astro";
+const topics = [["ml", "Machine learning"], ["dl", "Deep learning"], ["api", "AI integration"], ["ops", "LLMOps"]] as const;
+const areas = [
+	["Machine learning and NLP experiments", "Exploring prediction, classification, deep learning and NLP through practical builds."],
+	["AI automation systems", "Building useful workflows with agents, integrations, guardrails and human review."],
+	["GTM lead generation tools", "Developing tools for lead discovery, research, qualification and focused prospecting."],
+	["Sales workflow software", "Building software that helps teams see the next action in the pipeline."],
+	["AI product experiments", "Testing product ideas where ads, leads, data and follow-up meet."],
+];
+---
+
+<section id="building-now" class="wrap sec">
+	<span id="now"></span>
+	<header class="sec__head">
+		<div data-reveal>
+			<p class="tag">Current projects</p>
+			<h2 class="h">What I am <em>exploring now.</em></h2>
+		</div>
+		<p>I am learning these four in depth, and each one becomes lessons on <a class="link" href="https://ai.naasif.com/" target="_blank" rel="noopener">ai.naasif.com</a>.</p>
+	</header>
+	<ul>{topics.map(([screen, name]) => <li><DotScreen name={screen} /><p>{name}</p></li>)}</ul>
+	<ol>{areas.map(([title, text], i) => <li><span class="cap">0{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+</section>
+
+<style>
+	ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+	ul p { padding: 0.8rem 1.25rem 2rem; }
+	ol { border-bottom: 1px solid var(--line); }
+	ol li { display: grid; grid-template-columns: 5rem minmax(0, 1fr) minmax(0, 1.35fr); gap: 1.5rem; padding: 1.5rem 1.25rem; border-top: 1px solid var(--line); }
+	ol .cap { padding-top: 0.45rem; }
+	h3 { font-size: 1.4rem; line-height: 1.2; letter-spacing: -0.02em; }
+	ol p { color: var(--soft); }
+
+	@media (max-width: 760px) {
+		ul { grid-template-columns: 1fr 1fr; }
+		ul p { padding: 0.6rem 1rem 1.2rem; }
+		ol li { grid-template-columns: 2.2rem minmax(0, 1fr); gap: 0.6rem; padding: 1.3rem 1rem; }
+		ol p { grid-column: 2; }
+	}
+</style>

@@ -1,0 +1,29 @@
+<section id="about" class="wrap sec">
+	<div class="about">
+		<figure data-reveal>
+			<img src="/assets/images/v2/portrait-cutout.webp" alt="Nasif Fuad in a charcoal suit and clear glasses" width="759" height="705" loading="lazy" decoding="async" />
+		</figure>
+		<div class="about__copy">
+			<p class="tag">AI, growth and product</p>
+			<h2 class="h" data-reveal>I work where product judgment, growth thinking <em>and applied AI engineering meet.</em></h2>
+			<p>My supply-chain background trained me to see systems, dependencies and bottlenecks. Today I use that to build AI products and revenue systems that connect strategy to execution.</p>
+			<p>The work spans agentic workflows, GTM systems, analytics and product experiments, always grounded in the next action a team needs to own.</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.about { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); border-block: 1px solid var(--line); }
+	figure { position: relative; overflow: hidden; min-height: 34rem; background: url(/assets/images/v2/fields/steel.webp) 50% / cover; }
+	img { position: absolute; bottom: 0; left: 50%; width: 122%; max-width: none; height: auto; translate: -50%; }
+	.about__copy { align-self: center; padding: 2.5rem clamp(1.25rem, 4vw, 3.5rem); }
+	.h { font-size: clamp(2rem, 3.3vw, 2.9rem); line-height: 1.07; }
+	.about__copy p:not(.tag) { max-width: 34rem; margin-top: 1.4rem; color: var(--soft); }
+
+	@media (max-width: 800px) {
+		.about { grid-template-columns: 1fr; }
+		figure { min-height: 0; height: 23rem; }
+		img { width: 104%; }
+		.about__copy { padding: 2rem 1rem; }
+	}
+</style>

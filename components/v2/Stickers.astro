@@ -1,0 +1,40 @@
+---
+/* Loose tool stickers. They can be dragged with a mouse. */
+interface Props {
+	items: { name: string; x: number; y: number; r: number }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="stickers" aria-hidden="true">
+	{items.map((s) => (
+		<img src={`/assets/tools/${s.name}.png`} alt="" width="128" height="128" draggable="false" data-sticker style={`left:${s.x}%;top:${s.y}%;rotate:${s.r}deg`} />
+	))}
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>("[data-sticker]").forEach((el) => {
+		let x = 0, y = 0;
+		el.addEventListener("pointerdown", (event) => {
+			if (event.pointerType !== "mouse") return;
+			event.preventDefault();
+			el.setPointerCapture(event.pointerId);
+		});
+		el.addEventListener("pointermove", (event) => {
+			if (!el.hasPointerCapture(event.pointerId)) return;
+			x += event.movementX;
+			y += event.movementY;
+			el.style.translate = `${x}px ${y}px`;
+		});
+	});
+</script>
+
+<style>
+	.stickers { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+	img { position: absolute; width: 4.2rem; height: 4.2rem; padding: 0.65rem; border-radius: 1rem; background: #f1f0ec; object-fit: contain; cursor: grab; pointer-events: auto; user-select: none; }
+	img:active { cursor: grabbing; }
+
+	@media (max-width: 760px) {
+		img { width: 3rem; height: 3rem; padding: 0.45rem; border-radius: 0.75rem; }
+	}
+</style>

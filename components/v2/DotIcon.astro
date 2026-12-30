@@ -1,0 +1,42 @@
+---
+/* A 7x7 dot screen. `mask` is seven rows of # and . ; `order` sets how the light moves through it. */
+export type Order = "across" | "up" | "out" | "around";
+interface Props {
+	mask: string;
+	order: Order;
+	color: string;
+}
+const { mask, order, color } = Astro.props;
+
+const CYCLE = 2400;
+const phase = (x: number, y: number) => {
+	if (order === "across") return x / 7;
+	if (order === "up") return (6 - y) / 7;
+	if (order === "out") return Math.hypot(x - 3, y - 3) / 5;
+	return Math.atan2(y - 3, x - 3) / (Math.PI * 2) + 0.5;
+};
+const dots = mask.split(" ").flatMap((row, y) => [...row].map((c, x) => ({ x, y, on: c === "#", delay: Math.round((phase(x, y) - 1) * CYCLE) })));
+---
+
+<svg class={`dots ${color}`} viewBox="0 0 70 70" aria-hidden="true" data-dots>
+	{dots.map((d) => <rect class={d.on ? "on" : undefined} x={d.x * 10 + 1} y={d.y * 10 + 1} width="8" height="8" rx="1.5" style={d.on ? `animation-delay:${d.delay}ms` : undefined} />)}
+</svg>
+
+<script>
+	/* Motion runs only while an icon is on screen. */
+	const seen = new IntersectionObserver((entries) => entries.forEach((e) => e.target.classList.toggle("is-on", e.isIntersecting)));
+	document.querySelectorAll("[data-dots]").forEach((el) => seen.observe(el));
+</script>
+
+<style>
+	.dots { flex: none; width: var(--dots, 2.5rem); height: var(--dots, 2.5rem); }
+	rect { opacity: 0.13; }
+	.on { opacity: 1; animation: dot-light 2.4s ease-in-out infinite paused; }
+	.is-on .on { animation-play-state: running; }
+	.green { fill: #4fc262; }
+	.red { fill: #f0554a; }
+	.blue { fill: #5b8cff; }
+	.amber { fill: #f0a03a; }
+	@keyframes dot-light { 0%, 55%, 100% { opacity: 1; } 78% { opacity: 0.28; } }
+	@media (prefers-reduced-motion: reduce) { .on { animation: none; } }
+</style>

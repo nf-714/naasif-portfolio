@@ -1,0 +1,41 @@
+---
+import Visual from "./Visual.astro";
+const items = [
+	["Understand the context", "Learn the audience, business process, data, constraints, tools and success signal."],
+	["Find the signal", "Identify where time, information, opportunities or decisions are getting lost."],
+	["Build the system", "Create the smallest useful combination of code, AI, analytics, integrations and human review."],
+	["Improve the next action", "Put the work into use, observe what happens, and make the next version easier to run."],
+];
+---
+
+<section id="consulting" class="wrap sec">
+	<header class="sec__head">
+		<div data-reveal>
+			<p class="tag">How I contribute</p>
+			<h2 class="h">I connect technical work <em>to the decision it needs to change.</em></h2>
+		</div>
+	</header>
+	<div class="body">
+		<ol>{items.map(([title, text], i) => <li><span class="cap">0{i + 1}</span><h3>{title}</h3><p>{text}</p></li>)}</ol>
+		<div class="field"><Visual name="decision" /></div>
+	</div>
+</section>
+
+<style>
+	.body { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1.05fr); border-block: 1px solid var(--line); }
+	ol { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); }
+	li { display: flex; flex-direction: column; min-height: 17rem; padding: 1.4rem 1.25rem; background: var(--bg); }
+	h3 { margin: auto 0 0.5rem; font-size: 1.4rem; letter-spacing: -0.02em; }
+	li p { max-width: 22rem; color: var(--mute); }
+	.field { min-height: 26rem; }
+
+	@media (max-width: 860px) {
+		.body { grid-template-columns: 1fr; }
+	}
+
+	@media (max-width: 560px) {
+		ol { grid-template-columns: 1fr; }
+		li { min-height: 0; padding-inline: 1rem; }
+		h3 { margin-top: 1.4rem; }
+	}
+</style>

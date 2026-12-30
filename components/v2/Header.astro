@@ -1,0 +1,70 @@
+---
+import Logo from "./Logo.astro";
+
+const links = [
+	["Hire me", "#hire"], ["Products", "#systems"], ["What I build", "#services"], ["How I work", "#process"],
+	["Current projects", "#building-now"], ["Side projects", "#work"], ["Open roles", "#roles"],
+];
+---
+
+<header class="top">
+	<div class="top__in">
+		<a class="top__me" href="#top"><Logo />Nasif Fuad</a>
+		<nav aria-label="Page sections">{links.map(([label, href]) => <a href={href}>{label}</a>)}</nav>
+		<details class="top__menu">
+			<summary>Menu</summary>
+			<div>{links.map(([label, href]) => <a href={href}>{label}</a>)}</div>
+		</details>
+		<a class="btn btn--solid" href="#contact">Get in touch</a>
+	</div>
+	<i class="top__progress" aria-hidden="true"></i>
+</header>
+
+<script>
+	const menu = document.querySelector<HTMLDetailsElement>(".top__menu");
+	menu?.addEventListener("click", (event) => {
+		if ((event.target as HTMLElement).closest("a")) menu.open = false;
+	});
+	document.addEventListener("keydown", (event) => {
+		if (event.key === "Escape" && menu) menu.open = false;
+	});
+
+	const links = [...document.querySelectorAll<HTMLAnchorElement>(".top nav a")];
+	const spy = new IntersectionObserver(
+		(entries) => {
+			for (const entry of entries) {
+				const link = links.find((a) => a.hash === `#${entry.target.id}`);
+				if (entry.isIntersecting) link?.setAttribute("aria-current", "true");
+				else link?.removeAttribute("aria-current");
+			}
+		},
+		{ rootMargin: "-45% 0px -54%" },
+	);
+	links.forEach((link) => {
+		const section = document.querySelector(link.hash);
+		if (section) spy.observe(section);
+	});
+</script>
+
+<style>
+	.top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: var(--bg); }
+	.top__in { display: flex; align-items: center; gap: 1.25rem; width: min(100% - 1.5rem, 75.625rem); height: 2.9rem; margin-inline: auto; }
+	.top__me { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; letter-spacing: -0.02em; }
+	.top__me :global(svg) { width: 1.75rem; height: 1.75rem; }
+	nav { display: flex; align-self: stretch; gap: 1.25rem; font-size: 0.85rem; }
+	nav a { display: grid; place-items: center; border-bottom: 1px solid transparent; }
+	nav a:hover { color: var(--soft); }
+	nav a[aria-current] { border-color: var(--ink); }
+	.btn { gap: 1.1rem; min-height: 1.9rem; padding-inline: 0.7rem; font-size: 0.8rem; }
+	.top__progress { position: absolute; bottom: -1px; left: 0; width: 100%; height: 1px; background: var(--ink); transform: scaleX(var(--page-scroll-progress, 0)); transform-origin: 0 0; }
+	.top__menu { display: none; font-size: 0.85rem; }
+	summary { padding: 0.6rem 0.3rem; cursor: pointer; list-style: none; }
+	summary::-webkit-details-marker { display: none; }
+	.top__menu div { position: absolute; inset: 100% 0 auto; border-block: 1px solid var(--line); background: var(--bg); }
+	.top__menu div a { display: block; padding: 0.95rem 1.25rem; border-top: 1px solid var(--line); font-size: 1.15rem; }
+
+	@media (max-width: 1080px) {
+		nav { display: none; }
+		.top__menu { display: block; }
+	}
+</style>

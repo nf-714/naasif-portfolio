@@ -1,0 +1,55 @@
+---
+import Stickers from "./Stickers.astro";
+---
+
+<section id="top" class="wrap hero" aria-labelledby="hero-title">
+	<h1 id="hero-title"><span>Hello, I’m</span> <span>Nasif Fuad</span></h1>
+	<div class="hero__row">
+		<div class="hero__intro">
+			<p class="hero__role">Applied AI agentic builder and GTM systems specialist</p>
+			<p class="hero__text">I turn business problems into AI&#8209;powered GTM systems that move pipeline. I love roles where I can see the business impact.</p>
+			<div class="hero__links">
+				<a class="btn btn--solid" href="#contact">Start a conversation</a>
+				<a class="btn" href="#hire">See what I do</a>
+			</div>
+		</div>
+		<div class="hero__portrait">
+			<img src="/assets/images/hero-sculpture.png" alt="Nasif Fuad in a suit and clear glasses" width="942" height="853" fetchpriority="high" />
+		</div>
+		<ul class="hero__side cap">
+			<li>AI engineering</li><li>GTM and growth</li><li>Business analytics</li><li>Dhaka, Bangladesh</li>
+		</ul>
+	</div>
+	<Stickers items={[
+		{ name: "python", x: 28, y: 40, r: -8 },
+		{ name: "cursor", x: 69, y: 34, r: 9 },
+		{ name: "langchain", x: 67, y: 76, r: -10 },
+	]} />
+</section>
+
+<style>
+	.hero { position: relative; display: flex; flex-direction: column; min-height: min(calc(100svh - 2.9rem - 4.2rem), 54rem); padding-top: clamp(2.5rem, 7vh, 5rem); container-type: inline-size; }
+	h1 { font-size: 10.9cqw; font-weight: 520; line-height: 1; letter-spacing: -0.055em; text-align: center; white-space: nowrap; }
+	h1 span:first-child { color: var(--dim); }
+	.hero__row { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem; margin-top: -1.2cqw; }
+	.hero__portrait { position: relative; min-height: 28rem; overflow-x: clip; }
+	.hero__portrait::before { position: absolute; inset: 24% 0 0; background: url(/assets/images/v2/fields/steel.webp) 50% / cover; content: ""; }
+	.hero__portrait img { position: absolute; bottom: 0; left: 50%; width: auto; max-width: none; height: 100%; filter: grayscale(1); object-fit: contain; object-position: 50% 100%; translate: -50%; }
+	.hero__intro { align-self: end; padding: 0 0 2rem 1.25rem; }
+	.hero__role { font-size: clamp(1.4rem, 2.1vw, 1.85rem); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
+	.hero__text { margin: 1rem 0 1.6rem; color: var(--soft); }
+	.hero__links { display: grid; gap: 0.6rem; max-width: 17rem; }
+	.hero__side { align-self: end; padding: 0 1.25rem 2rem 0; text-align: right; }
+	.hero__side li { padding: 0.7rem 0; border-top: 1px solid var(--line); }
+
+	@media (max-width: 900px) {
+		.hero { min-height: 0; padding-top: 2.5rem; }
+		h1 { padding-inline: 1rem; font-size: 19cqw; line-height: 0.92; text-align: left; }
+		h1 span { display: block; }
+		.hero__row { grid-template-columns: 1fr; gap: 0; margin-top: 0.5rem; }
+		.hero__portrait { order: -1; height: 96cqw; min-height: 0; }
+		.hero__intro { padding: 1.6rem 1rem 2rem; }
+		.hero__side { display: none; }
+		.hero > :global(.stickers) { display: none; }
+	}
+</style>

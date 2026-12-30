@@ -1,0 +1,10 @@
+---
+/* The N mark in Scalaar's blues: one stepped piece used twice, the second turned upside down. Size it from the parent. */
+const piece = "M1 0H3V1H4V2H5V3.5H3V2.5H2V8H0V1H1Z";
+---
+
+<svg viewBox="-3 -3 14 14" aria-hidden="true">
+	<path d="M-3-3h14v14h-14z" fill="#2701ff" />
+	<path d={piece} fill="#fff" />
+	<path d={piece} fill="#a9c8ff" transform="rotate(180 4 4)" />
+</svg>

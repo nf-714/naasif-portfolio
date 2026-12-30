@@ -1,0 +1,40 @@
+---
+import Visual from "./Visual.astro";
+const products = [
+	{ visual: "scalaar", name: "Scalaar AI", line: "AI systems for lean growth teams.", text: "It connects automation, workflows and growth, so a small team can scale without more manual work." },
+	{ visual: "filo", name: "Filo AI", line: "A sales agent that keeps following up.", text: "It captures, qualifies and follows up with leads, and keeps every conversation moving to a next step." },
+] as const;
+---
+
+<section id="systems" class="wrap sec">
+	<header class="sec__head">
+		<div data-reveal>
+			<p class="tag">Building now</p>
+			<h2 class="h">Two products for the work <em>growth teams repeat every day.</em></h2>
+		</div>
+		<p>I turn repetitive growth work into clear, usable systems.</p>
+	</header>
+	<ul>
+		{products.map((p) => (
+			<li>
+				<div class="field"><Visual name={p.visual} /></div>
+				<div class="copy"><h3>{p.name}</h3><div><p>{p.line}</p><p class="mute">{p.text}</p></div></div>
+			</li>
+		))}
+	</ul>
+</section>
+
+<style>
+	ul { display: grid; grid-template-columns: 1.17fr 1fr; gap: 0.75rem; }
+	li:last-child { margin-top: 5rem; }
+	.field { height: clamp(22rem, 36vw, 29rem); }
+	.copy { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 1rem; padding: 1.3rem 1.25rem 0; }
+	h3 { font-size: 1.5rem; line-height: 1.1; letter-spacing: -0.025em; }
+	.mute { margin-top: 0.4rem; color: var(--mute); }
+
+	@media (max-width: 800px) {
+		ul { grid-template-columns: 1fr; gap: 2.5rem; }
+		li:last-child { margin-top: 0; }
+		.copy { grid-template-columns: 1fr; gap: 0.5rem; padding-inline: 1rem; }
+	}
+</style>
