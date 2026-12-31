@@ -21,6 +21,12 @@ const links = [
 </header>
 
 <script>
+	// Clear over the hero at the top of the page, solid once it scrolls.
+	const bar = document.querySelector(".top");
+	const stick = () => bar?.classList.toggle("is-stuck", window.scrollY > 8);
+	window.addEventListener("scroll", stick, { passive: true });
+	stick();
+
 	const menu = document.querySelector<HTMLDetailsElement>(".top__menu");
 	menu?.addEventListener("click", (event) => {
 		if ((event.target as HTMLElement).closest("a")) menu.open = false;
@@ -47,7 +53,8 @@ const links = [
 </script>
 
 <style>
-	.top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid var(--line); background: var(--bg); }
+	.top { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid transparent; transition: background-color 200ms ease, border-color 200ms ease; }
+	.top.is-stuck, .top:has(details[open]) { border-color: var(--line); background: var(--bg); }
 	.top__in { display: flex; align-items: center; gap: 1.25rem; width: min(100% - 1.5rem, 75.625rem); height: 2.9rem; margin-inline: auto; }
 	.top__me { display: flex; align-items: center; gap: 0.6rem; margin-right: auto; letter-spacing: -0.02em; }
 	.top__me :global(svg) { width: 1.75rem; height: 1.75rem; }
@@ -56,6 +63,8 @@ const links = [
 	nav a:hover { color: var(--soft); }
 	nav a[aria-current] { border-color: var(--ink); }
 	.btn { gap: 1.1rem; min-height: 1.9rem; padding-inline: 0.7rem; font-size: 0.8rem; }
+	.top:not(.is-stuck, :has(details[open])) .btn { border-color: rgb(255 255 255 / 0.4); background: rgb(255 255 255 / 0.12); color: var(--ink); }
+	.top:not(.is-stuck, :has(details[open])) .btn:hover { background: rgb(255 255 255 / 0.24); }
 	.top__progress { position: absolute; bottom: -1px; left: 0; width: 100%; height: 1px; background: var(--ink); transform: scaleX(var(--page-scroll-progress, 0)); transform-origin: 0 0; }
 	.top__menu { display: none; font-size: 0.85rem; }
 	summary { padding: 0.6rem 0.3rem; cursor: pointer; list-style: none; }

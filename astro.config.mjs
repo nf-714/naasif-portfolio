@@ -8,6 +8,9 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   integrations: [react()],
 
+  // The v2 design is now the homepage, so old /v2 links go there.
+  redirects: { '/v2': '/' },
+
   vite: {
     plugins: [tailwindcss()]
   }

@@ -1,33 +1,33 @@
 ---
-import "@fontsource-variable/host-grotesk";
-import Header from "../../components/v2/Header.astro";
-import Hero from "../../components/v2/Hero.astro";
-import Marquee from "../../components/v2/Marquee.astro";
-import Hire from "../../components/v2/Hire.astro";
-import About from "../../components/v2/About.astro";
-import Systems from "../../components/v2/Systems.astro";
-import Services from "../../components/v2/Services.astro";
-import Contribute from "../../components/v2/Contribute.astro";
-import Process from "../../components/v2/Process.astro";
-import Focus from "../../components/v2/Focus.astro";
-import Work from "../../components/v2/Work.astro";
-import Reviews from "../../components/v2/Reviews.astro";
-import Tools from "../../components/v2/Tools.astro";
-import OpenRoles from "../../components/v2/OpenRoles.astro";
-import Contact from "../../components/v2/Contact.astro";
-import Footer from "../../components/v2/Footer.astro";
+/* Archived: the first homepage design, kept at /v1 and hidden from search engines. */
+import Hero from "../../components/Hero.astro";
+import MenuPanel from "../../components/MenuPanel.astro";
+import ProfileMarquee from "../../components/ProfileMarquee.astro";
+import About from "../../components/About.astro";
+import AboutNasif from "../../components/AboutNasif.astro";
+import CurrentFocus from "../../components/CurrentFocus.astro";
+import SideProjects from "../../components/SideProjects.astro";
+import Testimonials from "../../components/Testimonials.astro";
+import Services from "../../components/Services.astro";
+import SelectedSystems from "../../components/SelectedSystems.astro";
+import Consulting from "../../components/Consulting.astro";
+import HowWeWork from "../../components/HowWeWork.astro";
+import CallToAction from "../../components/CallToAction.astro";
+import Tools from "../../components/Tools.astro";
+import Roles from "../../components/Roles.astro";
+import Footer from "../../components/Footer.astro";
 import ScrollMotion from "../../components/ScrollMotion.astro";
-import "../../components/v2/v2.css";
+import "../styles/global.css";
 
 const siteURL = "https://naasif.com";
 const pageTitle = "Nasif Fuad | Applied AI & Growth Specialist";
 const pageDescription =
 	"Nasif Fuad is an Applied AI & Growth Specialist building AI automation, GTM systems, lead-generation tools, and analytics workflows.";
-const pageURL = `${siteURL}/v2`;
+const pageURL = `${siteURL}/v1`;
 const socialImageURL = `${siteURL}/og-image.png`;
 ---
 
-<html lang="en">
+<html lang="en" data-font-theme="legacy">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -36,7 +36,7 @@ const socialImageURL = `${siteURL}/og-image.png`;
 		<meta name="description" content={pageDescription} />
 		<meta name="author" content="Nasif Fuad" />
 		<meta name="robots" content="noindex" />
-		<meta name="theme-color" content="#0a0a0a" />
+		<meta name="theme-color" content="#ffffff" />
 
 		<link rel="icon" type="image/png" sizes="96x96" href="/icon.png" />
 		<link rel="apple-touch-icon" href="/icon.png" />
@@ -61,22 +61,22 @@ const socialImageURL = `${siteURL}/og-image.png`;
 
 	</head>
 	<body>
-		<Header />
 		<main>
+			<MenuPanel />
 			<Hero />
-			<Marquee />
-			<Hire />
+			<ProfileMarquee />
 			<About />
-			<Systems />
+			<AboutNasif />
+			<SelectedSystems />
 			<Services />
-			<Contribute />
-			<Process />
-			<Focus />
-			<Work />
-			<Reviews />
+			<Consulting />
+			<HowWeWork />
+			<CurrentFocus />
+			<SideProjects />
+			<Testimonials />
 			<Tools />
-			<OpenRoles />
-			<Contact />
+			<Roles />
+			<CallToAction />
 		</main>
 		<Footer />
 		<ScrollMotion />

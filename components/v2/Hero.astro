@@ -1,8 +1,10 @@
 ---
+import HeroDots from "./HeroDots.astro";
 import Stickers from "./Stickers.astro";
 ---
 
 <section id="top" class="wrap hero" aria-labelledby="hero-title">
+	<HeroDots part="orbits" />
 	<h1 id="hero-title"><span>Hello, I’m</span> <span>Nasif Fuad</span></h1>
 	<div class="hero__row">
 		<div class="hero__intro">
@@ -14,41 +16,73 @@ import Stickers from "./Stickers.astro";
 			</div>
 		</div>
 		<div class="hero__portrait">
-			<img src="/assets/images/hero-sculpture.png" alt="Nasif Fuad in a suit and clear glasses" width="942" height="853" fetchpriority="high" />
+			<HeroDots part="globe" />
+			<div class="hero__cut"><img src="/assets/images/hero-sculpture.png" alt="Nasif Fuad in a suit and clear glasses" width="942" height="853" fetchpriority="high" /></div>
 		</div>
 		<ul class="hero__side cap">
 			<li>AI engineering</li><li>GTM and growth</li><li>Business analytics</li><li>Dhaka, Bangladesh</li>
 		</ul>
 	</div>
 	<Stickers items={[
-		{ name: "python", x: 28, y: 40, r: -8 },
-		{ name: "cursor", x: 69, y: 34, r: 9 },
-		{ name: "langchain", x: 67, y: 76, r: -10 },
+		{ name: "python", x: 28, y: 42, r: -8 },
+		{ name: "cursor", x: 69, y: 37, r: 9 },
+		{ name: "langchain", x: 67, y: 80, r: -10 },
 	]} />
 </section>
 
 <style>
-	.hero { position: relative; display: flex; flex-direction: column; min-height: min(calc(100svh - 2.9rem - 4.2rem), 54rem); padding-top: clamp(2.5rem, 7vh, 5rem); container-type: inline-size; }
+	/* The greys are re-tinted to stay readable on the blue. */
+	.hero { --line: rgb(255 255 255 / 0.26); --soft: #e3e7ff; --mute: #f0f4ff; --dim: #a9b6ff; --nav: calc(2.9rem + 1px); position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: min(calc(100svh - 4.2rem), 61rem); margin-top: calc(var(--nav) * -1); padding-top: calc(var(--nav) + clamp(1.5rem, 4vh, 2.75rem)); clip-path: inset(0 -100vmax); container-type: inline-size; }
+	/* The hero starts behind the nav, so the two share one gradient. It runs past .wrap to the viewport edges. border-image paints there without adding scroll width. */
+	.hero::before { position: absolute; inset: 0; z-index: -2; border-image: linear-gradient(#070a33, #0b1170 20%, #1226e8 52%, #2a62f7 76%, #6fb3ff) fill 0 / 0 / 0 100vmax; content: ""; }
+	/* The gradient covers the .wrap side borders, so they are redrawn above it, starting under the nav. */
+	.hero::after { position: absolute; inset: var(--nav) -1px 0; z-index: -1; border-inline: 1px solid var(--line); pointer-events: none; content: ""; }
+
+	/* The orbits show only between the headline and the side text. */
+	.hero > :global(.orbits) { mask-image: linear-gradient(transparent 27%, #000 34%, #000 46%, transparent 55%); }
+
 	h1 { font-size: 10.9cqw; font-weight: 520; line-height: 1; letter-spacing: -0.055em; text-align: center; white-space: nowrap; }
 	h1 span:first-child { color: var(--dim); }
-	.hero__row { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr); gap: 1.5rem; margin-top: -1.2cqw; }
-	.hero__portrait { position: relative; min-height: 28rem; overflow-x: clip; }
-	.hero__portrait::before { position: absolute; inset: 24% 0 0; background: url(/assets/images/v2/fields/steel.webp) 50% / cover; content: ""; }
-	.hero__portrait img { position: absolute; bottom: 0; left: 50%; width: auto; max-width: none; height: 100%; filter: grayscale(1); object-fit: contain; object-position: 50% 100%; translate: -50%; }
+	.hero__row { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr); gap: 1.5rem; margin-top: -1.2cqw; }
+
 	.hero__intro { align-self: end; padding: 0 0 2rem 1.25rem; }
 	.hero__role { font-size: clamp(1.4rem, 2.1vw, 1.85rem); line-height: 1.15; letter-spacing: -0.025em; text-wrap: balance; }
 	.hero__text { margin: 1rem 0 1.6rem; color: var(--soft); }
 	.hero__links { display: grid; gap: 0.6rem; max-width: 17rem; }
-	.hero__side { align-self: end; padding: 0 1.25rem 2rem 0; text-align: right; }
+	/* The foot of the gradient is pale, so the outlined button carries its own dark fill. */
+	.hero .btn { border-color: rgb(255 255 255 / 0.5); background: #1226c4; }
+	.hero .btn:hover { background: #0b1a94; }
+	.hero .btn--solid { border-color: #f0c35c; background: #f0c35c; }
+	.hero .btn--solid:hover { background: #f7d47f; }
+
+	.hero__portrait { position: relative; min-height: 28rem; }
+	.hero__cut { position: absolute; inset: 0; }
+	/* Earth sits behind the head and shoulders. */
+	.hero__portrait :global(.globe) { top: 5%; bottom: auto; height: auto; width: 112%; max-width: none; mask-image: none; }
+	.hero__portrait img { position: absolute; bottom: 0; left: 50%; width: 118%; max-width: none; height: auto; filter: grayscale(1); translate: -50%; }
+	/* Held above the pale foot of the gradient so the small text stays readable. */
+	.hero__side { align-self: end; padding: 0 1.25rem 9.5rem 0; text-align: right; }
 	.hero__side li { padding: 0.7rem 0; border-top: 1px solid var(--line); }
 
+	/* Stickers drift only while the hero is on screen (.is-on, set in HeroDots). */
+	.hero :global([data-sticker]) { animation: drift 6s ease-in-out infinite alternate paused; }
+	.hero :global([data-sticker]:nth-child(2)) { animation-duration: 7.5s; animation-delay: -3s; }
+	.hero :global([data-sticker]:nth-child(3)) { animation-duration: 6.8s; animation-delay: -5s; }
+	.hero.is-on :global([data-sticker]) { animation-play-state: running; }
+	.hero :global([data-sticker]:active) { animation-play-state: paused; }
+	@keyframes drift { from { transform: translateY(-7px) rotate(-2deg); } to { transform: translateY(7px) rotate(3deg); } }
+	@media (prefers-reduced-motion: reduce) { .hero :global([data-sticker]) { animation: none; } }
+
 	@media (max-width: 900px) {
-		.hero { min-height: 0; padding-top: 2.5rem; }
+		.hero { min-height: 0; }
 		h1 { padding-inline: 1rem; font-size: 19cqw; line-height: 0.92; text-align: left; }
 		h1 span { display: block; }
-		.hero__row { grid-template-columns: 1fr; gap: 0; margin-top: 0.5rem; }
-		.hero__portrait { order: -1; height: 96cqw; min-height: 0; }
-		.hero__intro { padding: 1.6rem 1rem 2rem; }
+		.hero__row { grid-template-columns: 1fr; gap: 0; margin-top: 0; }
+		.hero__intro { padding: 1.5rem 1rem 2rem; }
+		.hero__portrait { height: 96cqw; min-height: 0; }
+		.hero__portrait :global(.globe) { width: 92%; }
+		.hero__cut { overflow: hidden; }
+		.hero__portrait img { width: auto; height: 100%; }
 		.hero__side { display: none; }
 		.hero > :global(.stickers) { display: none; }
 	}
