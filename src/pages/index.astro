@@ -20,11 +20,12 @@ import ScrollMotion from "../../components/ScrollMotion.astro";
 import "../../components/v2/v2.css";
 
 const siteURL = "https://naasif.com";
-const pageTitle = "Nasif Fuad | Applied AI & Growth Specialist";
+const pageTitle = "Nasif Fuad | Applied AI Builder & GTM Systems Specialist";
 const pageDescription =
-	"Nasif Fuad is an Applied AI & Growth Specialist building AI automation, GTM systems, lead-generation tools, and analytics workflows.";
+	"Nasif Fuad is an applied AI agentic builder and GTM systems specialist who turns business problems into AI-powered systems that move pipeline.";
 const canonicalURL = `${siteURL}/`;
-const socialImageURL = `${siteURL}/og-image.png`;
+const socialImageURL = `${siteURL}/og-home.jpg`;
+const socialImageAlt = "Hello, I’m Nasif Fuad. Applied AI agentic builder and GTM systems specialist.";
 
 const structuredData = {
 	"@context": "https://schema.org",
@@ -48,8 +49,8 @@ const structuredData = {
 				"@id": `${siteURL}/#person`,
 				name: "Nasif Fuad",
 				url: canonicalURL,
-				image: `${siteURL}/icon.png`,
-				jobTitle: "Applied AI & Growth Specialist",
+				image: `${siteURL}/assets/images/hero-sculpture.png`,
+				jobTitle: "Applied AI Builder & GTM Systems Specialist",
 				description: pageDescription,
 				knowsAbout: [
 					"AI engineering",
@@ -73,11 +74,13 @@ const structuredData = {
 		<meta name="description" content={pageDescription} />
 		<meta name="author" content="Nasif Fuad" />
 		<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-		<meta name="theme-color" content="#0a0a0a" />
+		<meta name="theme-color" content="#070a33" />
 
 		<link rel="canonical" href={canonicalURL} />
-		<link rel="icon" type="image/png" sizes="96x96" href="/icon.png" />
-		<link rel="apple-touch-icon" href="/icon.png" />
+		<link rel="icon" href="/favicon.ico" sizes="32x32" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<link rel="manifest" href="/site.webmanifest" />
 
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="Nasif Fuad" />
@@ -86,16 +89,16 @@ const structuredData = {
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={pageDescription} />
 		<meta property="og:image" content={socialImageURL} />
-		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:type" content="image/jpeg" />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content="Nasif Fuad, Applied AI & Growth Specialist" />
+		<meta property="og:image:alt" content={socialImageAlt} />
 
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={pageTitle} />
 		<meta name="twitter:description" content={pageDescription} />
 		<meta name="twitter:image" content={socialImageURL} />
-		<meta name="twitter:image:alt" content="Nasif Fuad, Applied AI & Growth Specialist" />
+		<meta name="twitter:image:alt" content={socialImageAlt} />
 
 		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 	</head>
