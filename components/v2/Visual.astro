@@ -1,4 +1,6 @@
 ---
+import Logo from "./Logo.astro";
+
 /* Flat interface and 2D line visuals. Decorative: the text beside them says the same thing. */
 interface Props {
 	name:
@@ -25,7 +27,9 @@ const teams = [
 const dots = Array.from({ length: 49 }, (_, i) => ({ x: i % 7, y: Math.floor(i / 7) }));
 ---
 
-<div class:list={["v", `v--${name}`, field && "v--field"]} style={field && `--field:url(${img}fields/${field}.webp)`} aria-hidden="true" data-visual>
+<div class:list={["v", `v--${name}`, field && "v--field"]} aria-hidden="true" data-visual>
+	{/* An image, not a CSS background: decoding="sync" paints it in the same frame as the card on top. */}
+	{field && <img class="field-art" src={`${img}fields/${field}.webp`} alt="" width="1200" height="1000" decoding="sync" />}
 	{name === "teams" && (
 		<svg viewBox="0 0 480 380">
 			<rect class="card" x="24" y="40" width="432" height="300" rx="14" />
@@ -45,7 +49,7 @@ const dots = Array.from({ length: 49 }, (_, i) => ({ x: i % 7, y: Math.floor(i /
 			})}
 			<circle class="node" cx="362" cy="190" r="42" />
 			<clipPath id="v-avatar"><circle cx="362" cy="190" r="36" /></clipPath>
-			<image href={`${img}avatar.webp`} x="326" y="154" width="72" height="72" clip-path="url(#v-avatar)" />
+			<g clip-path="url(#v-avatar)"><svg x="326" y="154" width="72" height="72"><Logo /></svg></g>
 			<text x="362" y="256" class="mid">Nasif</text>
 		</svg>
 	)}
@@ -250,7 +254,17 @@ const dots = Array.from({ length: 49 }, (_, i) => ({ x: i % 7, y: Math.floor(i /
 	}
 
 	.v--field {
-		background: var(--field) 50% / cover;
+		isolation: isolate;
+	}
+
+	.field-art {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		width: 100%;
+		height: 100%;
+		max-width: none;
+		object-fit: cover;
 	}
 
 	.v svg {
